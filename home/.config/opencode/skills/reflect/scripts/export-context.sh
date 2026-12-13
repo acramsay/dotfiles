@@ -3,9 +3,11 @@
 # Usage: export-context.sh [sessionID]   (defaults to the latest session for the cwd's project)
 set -euo pipefail
 
+OPENCODE_SERVER="${OPENCODE_SERVER_URL:-http://127.0.0.1:49374}"
+
 SESSION_ID="${1:-}"
 if [[ -z "$SESSION_ID" ]]; then
-  SESSION_ID=$(opencode session list 2>/dev/null | awk '/^ses_/ {print $1; exit}')
+  SESSION_ID=$(opencode --server "$OPENCODE_SERVER" session list 2>/dev/null | awk '/^ses_/ {print $1; exit}')
 fi
 if [[ -z "$SESSION_ID" ]]; then
   echo "error: no session found; pass a session ID explicitly" >&2
@@ -18,7 +20,7 @@ MAP="$OUTDIR/map.txt"
 DCP="$OUTDIR/dcp.json"
 DCP_STATE="$HOME/.local/share/opencode/storage/plugin/dcp/${SESSION_ID}.json"
 
-opencode session export "$SESSION_ID" 2>/dev/null > "$EXPORT" || true
+opencode --server "$OPENCODE_SERVER" session export "$SESSION_ID" 2>/dev/null > "$EXPORT" || true
 if [[ ! -s "$EXPORT" ]] || ! jq -e '.messages | length > 0' "$EXPORT" >/dev/null 2>&1; then
   echo "error: export failed for session $SESSION_ID" >&2
   exit 1

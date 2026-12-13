@@ -1,12 +1,13 @@
 [Unit]
-Description=OpenCode Background Server
+Description=OpenCode Dedicated Server
 After=network.target
 
 [Service]
 Type=simple
 WorkingDirectory=/home/alex/git
-ExecStart=/home/linuxbrew/.linuxbrew/bin/opencode serve --service
-Restart=on-failure
+EnvironmentFile=%h/.config/opencode/server.env
+ExecStart=/home/linuxbrew/.linuxbrew/bin/opencode serve --hostname 127.0.0.1 --port 49374
+Restart=always
 RestartSec=2
 
 [Install]

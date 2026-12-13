@@ -173,6 +173,24 @@ tasks:
 
   # Services
 
+  opencode-server-password:
+    desc: Generate the dedicated OpenCode server password (write-once secret)
+    status:
+      - test -f ~/.config/opencode/server.env
+    cmds:
+      - install -m 600 /dev/null ~/.config/opencode/server.env
+      - printf 'OPENCODE_PASSWORD=%s\n' "$(head -c 32 /dev/urandom | base64 | tr -d '\n')" >> ~/.config/opencode/server.env
+
+  opencode-pair:
+    desc: Generate a QR code to pair a phone with the OpenCode server
+    aliases: [op]
+    platforms: [linux]
+    cmds:
+      - |
+        set -a; . ~/.config/opencode/server.env; set +a
+        code=$(opencode api --server "$OPENCODE_SERVER_URL" post /api/pair | jq -r .code)
+        qrencode "https://opencode.centaur-cat.ts.net/auth/connect/$code" -o - | chafa
+
   opencode-restart:
     desc: Restart the opencode web server
     aliases: [or]

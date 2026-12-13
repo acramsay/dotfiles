@@ -33,6 +33,10 @@ export PATH="$HOME/go/bin:$PATH"
 
 # opencode
 export ORT_DYLIB_PATH=$(find -L "$HOME/.local/share/cortexkit/aft/onnxruntime" -name libonnxruntime.so -type f 2>/dev/null | head -1)
+export OPENCODE_SERVER_URL=http://127.0.0.1:49374
+if [ -f "$HOME/.config/opencode/server.env" ]; then
+  set -a; . "$HOME/.config/opencode/server.env"; set +a
+fi
 
 # rancher desktop
 export PATH="$HOME/.rd/bin:$PATH"
@@ -50,7 +54,7 @@ alias kc='kubectx'
 alias lg='lazygit'
 alias ll='ls -alh'
 alias llr='ls -alhrt'
-alias oc='opencode'
+alias oc='opencode --server "$OPENCODE_SERVER_URL"'
 alias y='cd $(yazi --cwd-file=/dev/stdout 2> /dev/null)'
 
 # completions
