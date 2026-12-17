@@ -1,6 +1,6 @@
 if OS.linux?
-  tap "wez/wezterm-linuxbrew", trusted: true
-  brew "wez/wezterm-linuxbrew/wezterm", trusted: true, args: ["HEAD"]
+  tap "wezterm/wezterm-linuxbrew", trusted: true
+  brew "wezterm/wezterm-linuxbrew/wezterm", trusted: true, args: ["HEAD"]
   brew "docker"
   brew "kubectl"
   brew "kubernetes-cli"
