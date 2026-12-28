@@ -16,6 +16,17 @@
   },
   "indexes": {
     "trigram": true,
-    "semantic": true
+    "semantic": true,
+    "callgraph": true
+  },
+  "disabled_tools": ["aft_delete", "aft_move"],
+  "bash": {
+    "compress": true,
+    "rewrite": true,
+    "background": true
+  },
+  "github": {
+    "read": false,
+    "write": false
   }
 }

@@ -13,7 +13,7 @@
 	</array>
 
 	<key>WorkingDirectory</key>
-	<string>/Users/alexramsay/git</string>
+	<string>/Users/alex.ramsay/git</string>
 
 	<key>RunAtLoad</key>
 	<true/>
@@ -22,9 +22,9 @@
 	<true/>
 
 	<key>StandardOutPath</key>
-	<string>/Users/alexramsay/Library/Logs/opencode-web.out.log</string>
+	<string>/Users/alex.ramsay/Library/Logs/opencode-web.out.log</string>
 
 	<key>StandardErrorPath</key>
-	<string>/Users/alexramsay/Library/Logs/opencode-web.err.log</string>
+	<string>/Users/alex.ramsay/Library/Logs/opencode-web.err.log</string>
 </dict>
 </plist>

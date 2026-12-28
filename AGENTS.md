@@ -19,7 +19,7 @@ relevant file is not found here. Editing the repo copy is what propagates throug
 - `Taskfile.yaml` is itself symlinked to `~/Taskfile.yaml`; tasks resolve the real repo via
   `realpath`, so `dir:` and path vars look indirect on purpose — don't "simplify" them to relative
   paths.
-- `Taskfile.opensuse-tumbleweed.yaml` is an optional includes (aliases `ot`).
+- `Taskfile.linux.yaml` is an optional include (aliases `ot`, `l`).
 - `docs/vpn.md` documents the Proton VPN + split-DNS stack (tunnel, bypass
   whitelist, MagicDNS materialization).
 

@@ -1,12 +1,8 @@
 {
   "typescript": {
   },
-  "json": {
-  },
-  "markdown": {
-    "textWrap": "always"
-    "lineWidth":100,
-  },
+  "json": { "preferSingleLine": true, "lineWidth": 120 },
+  "markdown": { "textWrap": "always", "lineWidth": 100 },
   "toml": {
   },
   "dockerfile": {
@@ -17,10 +13,7 @@
   },
   "yaml": {
   },
-  "excludes": [
-    "**/node_modules",
-    "**/*-lock.json"
-  ],
+  "excludes": ["**/node_modules", "**/*-lock.json"],
   "plugins": [
     "npm:@dprint/typescript@0.104.2",
     "npm:@dprint/json@0.28.3",

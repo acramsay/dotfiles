@@ -1,11 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "update": "disable",
-  "compaction": {
-    "auto": false,
-    "prune": false,
-    "background": false
-  },
+  "compaction": { "auto": false, "prune": false, "background": false },
   "experimental": {
     "policies": [
       { "action": "provider.use", "resource": "*", "effect": "deny" },
@@ -13,20 +9,10 @@
     ]
   },
   "formatter": {
-    "rumdl": {
-      "command": ["rumdl", "fmt", "$FILE"],
-      "extensions": [".md"]
-    },
-    "gopls": {
-      "disabled": true
-    },
-    "gofumpt": {
-      "command": ["gofumpt", "$FILE"],
-      "extensions": [".go"]
-    },
-    "ruff": {
-      "disabled": true
-    }
+    "rumdl": { "command": ["rumdl", "fmt", "$FILE"], "extensions": [".md"] },
+    "gopls": { "disabled": true },
+    "gofumpt": { "command": ["gofumpt", "$FILE"], "extensions": [".go"] },
+    "ruff": { "disabled": true }
   },
   "permissions": [
     { "action": "question", "resource": "*", "effect": "deny" },
@@ -47,18 +33,16 @@
     { "action": "external_directory", "resource": "~/.local/share/opencode/tool-output/**", "effect": "allow" }
   ],
   "plugins": [
-    "@cortexkit/aft-opencode",
+    "@cortexkit/aft-opencode@0.77.2",
     "@acramsay/opencode-veil",
     {
       "package": "@acramsay/opencode-shield-bash",
-      "options": {
-        "providerID": "openrouter",
-        "modelID": "z-ai/glm-5.3-flash",
-        "failure": "deny"
-      }
+      "options": { "providerID": "openrouter", "modelID": "z-ai/glm-5.3-flash", "failure": "deny" }
     },
     "@acramsay/opencode-models-md",
-    "@cortexkit/opencode-magic-context@latest"
+    "@cortexkit/opencode-magic-context@latest",
+    "-opencode.tool.shell",
+    "-opencode.tool.patch"
   ],
   "providers": {
     "openrouter": {
@@ -68,10 +52,7 @@
           "quantizations": ["fp8", "fp16", "bf16", "unknown"],
           "preferred_min_throughput": { "p50": 70 },
           "preferred_max_latency": { "p75": 2 },
-          "max_price": {
-            "prompt": 0.3,
-            "completion": 1
-          }
+          "max_price": { "prompt": 0.3, "completion": 1 }
         }
       }
     }

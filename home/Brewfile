@@ -11,7 +11,7 @@ if OS.mac?
   cask "wezterm@nightly"
   cask "slack"
   tap "satrik/togglemute", "https://github.com/satrik/homebrew-togglemute.git"
-  cask "togglemute", trusted: true, args: { no_quarantine: true }
+  cask "togglemute", trusted: true
   cask "meetingbar"
   cask "finicky"
   cask "rancher"
@@ -57,9 +57,6 @@ brew "syncthing"
 brew "tailscale"
 brew "chafa"
 brew "presenterm"
-
-# weather & astronomy
-uv "kosmorro"
 
 # terraform
 tap "hashicorp/tap", trusted: true

@@ -4,13 +4,11 @@ vars:
   REALPATH:
     sh: dirname $(realpath ./Taskfile.yaml)
 
-dotenv: ['/etc/os-release']
-
 includes:
-  opensuse-tumbleweed:
-    aliases: ['ot']
+  linux:
+    aliases: ['ot', 'l']
     optional: true
-    taskfile: ~/Taskfile.opensuse-tumbleweed.yaml
+    taskfile: ~/Taskfile.linux.yaml
 
 tasks:
   default:
@@ -19,7 +17,8 @@ tasks:
 
   init:
     cmds:
-      - task: "{{ .ID }}:init"
+      - task: linux:init
+        platforms: [linux]
 
   create-symlinks:
     desc: Create symlinks for dotfiles with automatic backup of existing files
@@ -131,7 +130,8 @@ tasks:
       - cmd: ya pkg upgrade
         ignore_error: true
       - cmd: dprint config update
-      - task: "{{ .ID }}:update"
+      - task: linux:update
+        platforms: [linux]
 
   brew:
     desc: Upgrade homebrew, all packages, and install missing

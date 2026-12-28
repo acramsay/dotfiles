@@ -18,6 +18,7 @@ formatter = { command = "dprint", args = ["fmt", "--stdin", "javascript"]}
 [[language]]
 name = "json"
 file-types = [ "json", "bru" ]
+formatter = { command = "dprint", args = ["fmt", "--stdin", "json"]}
 
 [[language]]
 name = "markdown"
