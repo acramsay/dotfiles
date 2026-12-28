@@ -47,7 +47,7 @@ tasks:
     vars:
       REALPATH_DARWIN: '{{ joinPath .REALPATH "darwin" "home" }}'
       FILES:
-        sh: find {{ .REALPATH_DARWIN }} -type f -printf "%P\n"
+        sh: cd {{ .REALPATH_DARWIN }}; find . -type f -print
     dir: '{{ .REALPATH_DARWIN }}'
     cmds:
       - for:
