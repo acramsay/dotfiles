@@ -39,7 +39,6 @@
       "package": "@acramsay/opencode-shield-bash",
       "options": { "providerID": "openrouter", "modelID": "z-ai/glm-5.3-flash", "failure": "deny" }
     },
-    "@acramsay/opencode-models-md",
     "@cortexkit/opencode-magic-context@latest",
     "-opencode.tool.shell",
     "-opencode.tool.patch"
