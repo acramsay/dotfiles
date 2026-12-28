@@ -33,12 +33,12 @@
     { "action": "external_directory", "resource": "~/.local/share/opencode/tool-output/**", "effect": "allow" }
   ],
   "plugins": [
-    "@cortexkit/aft-opencode@0.77.2",
-    "@acramsay/opencode-veil",
     {
       "package": "@acramsay/opencode-shield-bash",
       "options": { "providerID": "openrouter", "modelID": "z-ai/glm-5.3-flash", "failure": "deny" }
     },
+    "@acramsay/opencode-veil",
+    "@cortexkit/aft-opencode@latest",
     "@cortexkit/opencode-magic-context@latest",
     "-opencode.tool.shell",
     "-opencode.tool.patch"
