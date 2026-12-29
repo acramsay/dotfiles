@@ -3,6 +3,8 @@ version: '3'
 vars:
   REALPATH:
     sh: dirname $(realpath ./Taskfile.yaml)
+  HOME_BASE: '{{ joinPath .REALPATH "home" }}'
+  HOME_BASE_OS: '{{ joinPath .REALPATH OS "home" }}'
 
 includes:
   linux:
@@ -26,50 +28,20 @@ tasks:
       - cs
     vars:
       FILES:
-        sh: >-
-          cd $(dirname $(realpath ./Taskfile.yaml))/home; find . \(
-          -path "./.git"
-          \) -prune -o \( -type f -o -type l \) -print
-    dir: '{{ .REALPATH }}'
+        sh: cd {{ .HOME_BASE }} && find . \( -type f -o -type l \) -print
+      FILES_OS:
+        sh: cd {{ .HOME_BASE_OS }} && find . \( -type f -o -type l \) -print
     cmds:
       - for:
           var: FILES
         vars:
-          SOURCE: '{{ joinPath .REALPATH "home" .ITEM }}'
+          SOURCE: '{{ joinPath .HOME_BASE .ITEM }}'
           DESTINATION: '{{ joinPath .HOME .ITEM }}'
         task: deploy-file
-      - task: create-symlinks-darwin
-      - task: create-symlinks-linux
-
-  create-symlinks-darwin:
-    aliases: [csd]
-    platforms: [darwin]
-    vars:
-      REALPATH_DARWIN: '{{ joinPath .REALPATH "darwin" "home" }}'
-      FILES:
-        sh: cd {{ .REALPATH_DARWIN }}; find . -type f -print
-    dir: '{{ .REALPATH_DARWIN }}'
-    cmds:
       - for:
-          var: FILES
+          var: FILES_OS
         vars:
-          SOURCE: '{{ joinPath .REALPATH_DARWIN .ITEM }}'
-          DESTINATION: '{{ joinPath .HOME .ITEM }}'
-        task: deploy-file
-
-  create-symlinks-linux:
-    aliases: [csl]
-    platforms: [linux]
-    vars:
-      REALPATH_LINUX: '{{ joinPath .REALPATH "linux" "home" }}'
-      FILES:
-        sh: find {{ .REALPATH_LINUX }} -type f -printf "%P\n"
-    dir: '{{ .REALPATH_LINUX }}'
-    cmds:
-      - for:
-          var: FILES
-        vars:
-          SOURCE: '{{ joinPath .REALPATH_LINUX .ITEM }}'
+          SOURCE: '{{ joinPath .HOME_BASE_OS .ITEM }}'
           DESTINATION: '{{ joinPath .HOME .ITEM }}'
         task: deploy-file
 
@@ -231,6 +203,7 @@ tasks:
       DEPLOY_CMD: '{{ if eq "true" (.COPY | default "false") }}{{ .CP_CMD }}{{ else }}{{ .LN_CMD }}{{ end }}'
     cmds:
       - cmd: '{{.SUDO_CMD}}mkdir -p {{ dir .DESTINATION }}'
+        if: '[ ! -d "{{ dir .DESTINATION }}" ]'
       - cmd: '{{.SUDO_CMD}}{{.DEPLOY_CMD}} {{ .SOURCE }} {{ .DESTINATION }}'
       - cmd: '{{.SUDO_CMD}}systemctl daemon-reload'
         if: '{{ and (eq OS "linux") (hasSuffix ".service" .DESTINATION) (eq "true" (.SUDO | default "false")) }}'
