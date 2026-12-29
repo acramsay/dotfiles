@@ -5,7 +5,8 @@
   "experimental": {
     "policies": [
       { "action": "provider.use", "resource": "*", "effect": "deny" },
-      { "action": "provider.use", "resource": "openrouter", "effect": "allow" }
+      { "action": "provider.use", "resource": "openrouter", "effect": "allow" },
+      { "action": "tool.use", "resource": "shell:python*", "effect": "deny" }
     ]
   },
   "formatter": {
@@ -17,7 +18,6 @@
   "permissions": [
     { "action": "question", "resource": "*", "effect": "deny" },
     { "action": "shell", "resource": "*", "effect": "allow" },
-    { "action": "shell", "resource": "python*", "effect": "deny" },
     { "action": "external_directory", "resource": "~/git/dotfiles/**", "effect": "allow" },
     { "action": "external_directory", "resource": "~/.config/helix/**", "effect": "allow" },
     { "action": "external_directory", "resource": "~/.config/opencode/**", "effect": "allow" },

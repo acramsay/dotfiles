@@ -1,5 +1,6 @@
 gui:
   showNumstatInFilesView: true
+  separateStagedAndUnstagedFiles: false
 git:
   diffRenderers:
     - type: rawGit
